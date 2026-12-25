@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
       - run: npm test
@@ -44,7 +44,7 @@ jobs:
         run: |
           docker run --rm -v "$PWD:/src" semgrep/semgrep:1.97.0 \
             semgrep scan --config p/javascript --config .semgrep/ --error --metrics=off
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ env.NODE_VERSION }}
       - name: Dependency audit
