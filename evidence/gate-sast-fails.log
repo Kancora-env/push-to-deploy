@@ -1,0 +1,24 @@
+# Tamper: add eval() on request input
+# Stage summary:
+test	PASS	347
+secrets	PASS	42
+sast	FAIL	1023
+deps	PASS	334
+smoke	PASS	1046
+total	FAIL	2805
+
+pipeline exit code: 1
+
+# Output of failing stage (sast):
+                  
+                  
+┌────────────────┐
+│ 1 Code Finding │
+└────────────────┘
+                 
+    src/unsafe.js
+   ❯❯❱ semgrep.no-eval
+          eval() runs arbitrary code. Parse data instead of evaluating it.
+                                                                          
+            1┆ const run = (req) => eval(req.url);
+

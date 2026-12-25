@@ -1,0 +1,12 @@
+{
+  "name": "push-to-deploy-demo",
+  "version": "1.0.0",
+  "description": "Reference service for the Push-to-Deploy pipeline",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  }
+}

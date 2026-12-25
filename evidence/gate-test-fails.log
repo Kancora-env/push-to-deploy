@@ -1,0 +1,52 @@
+# Tamper: break an assertion (health returns 'down')
+# Stage summary:
+test	FAIL	342
+secrets	PASS	42
+sast	PASS	24969
+deps	PASS	325
+smoke	PASS	1028
+total	FAIL	26718
+
+pipeline exit code: 1
+
+# Output of failing stage (test):
+
+> push-to-deploy-demo@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: GET /health reports ok
+not ok 1 - GET /health reports ok
+  ---
+  duration_ms: 52.076018
+  type: 'test'
+  location: '/tmp/tmp.hxhZrqEf4P/r/test/server.test.js:18:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+    +   status: 'ok'
+    -   status: 'down'
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    status: 'down'
+  actual:
+    status: 'ok'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/tmp.hxhZrqEf4P/r/test/server.test.js:21:10)
+    process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: GET /version reports version, commit and environment
+ok 2 - GET /version reports version, commit and environment
+  ---
+  duration_ms: 5.291241
+  type: 'test'
+  ...

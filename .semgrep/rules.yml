@@ -1,0 +1,13 @@
+rules:
+  - id: no-eval
+    languages: [javascript]
+    severity: ERROR
+    message: eval() runs arbitrary code. Parse data instead of evaluating it.
+    pattern: eval(...)
+  - id: no-child-process-exec
+    languages: [javascript]
+    severity: ERROR
+    message: child_process.exec() runs a shell. Use execFile() with an argument array.
+    pattern-either:
+      - pattern: require('child_process').exec(...)
+      - pattern: require('node:child_process').exec(...)

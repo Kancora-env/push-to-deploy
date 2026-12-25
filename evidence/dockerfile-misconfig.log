@@ -1,0 +1,14 @@
+$ trivy fs --scanners misconfig,secret --skip-check-update --severity MEDIUM,HIGH,CRITICAL .
+
+Report Summary
+
+┌────────────┬────────────┬───────────────────┬─────────┐
+│   Target   │    Type    │ Misconfigurations │ Secrets │
+├────────────┼────────────┼───────────────────┼─────────┤
+│ Dockerfile │ dockerfile │         0         │    -    │
+└────────────┴────────────┴───────────────────┴─────────┘
+Legend:
+- '-': Not scanned
+- '0': Clean (no security findings detected)
+
+exit 0

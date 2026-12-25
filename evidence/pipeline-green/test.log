@@ -1,0 +1,44 @@
+
+> push-to-deploy-demo@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: GET /health reports ok
+ok 1 - GET /health reports ok
+  ---
+  duration_ms: 50.402202
+  type: 'test'
+  ...
+# Subtest: GET /version reports version, commit and environment
+ok 2 - GET /version reports version, commit and environment
+  ---
+  duration_ms: 5.340649
+  type: 'test'
+  ...
+# Subtest: unknown routes return 404
+ok 3 - unknown routes return 404
+  ---
+  duration_ms: 6.85602
+  type: 'test'
+  ...
+# Subtest: non-GET methods return 405
+ok 4 - non-GET methods return 405
+  ---
+  duration_ms: 4.793121
+  type: 'test'
+  ...
+# Subtest: responses disable MIME sniffing
+ok 5 - responses disable MIME sniffing
+  ---
+  duration_ms: 6.649455
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 202.922017

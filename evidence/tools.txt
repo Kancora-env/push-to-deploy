@@ -1,0 +1,1 @@
+tools: gitleaks 8.21.2 | semgrep 1.97.0 | trivy 0.77.0 | actionlint 1.7.7 | node v22.24.0
